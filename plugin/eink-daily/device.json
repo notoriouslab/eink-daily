@@ -1,0 +1,17 @@
+{
+  "title": "Eink Daily",
+  "config": {
+    "file": "config.json"
+  },
+  "description": "Downloads today's sleep screen every time the reader goes to sleep. Settings: reader WebUI > Settings > Eink Daily.",
+  "author": "notoriouslab",
+  "version": "0.1.0",
+  "events": {
+    "sleep.enter": {
+      "download": {
+        "url": "https://notoriouslab.github.io/eink-daily/{cfg.series}/{cfg.lang}/{cfg.size}/today.bmp",
+        "dest": "{cfg.dest}"
+      }
+    }
+  }
+}

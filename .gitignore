@@ -1,0 +1,19 @@
+# 本機筆記（計畫書、前提清單），不上傳
+notes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 產出
+site/
+out/
+
+.DS_Store
+
+# patch 副產物
+*.rej
+*.orig
+.ruff_cache/

@@ -1,0 +1,10 @@
+{
+  "name": "eink-daily",
+  "title": "Eink Daily",
+  "mount": "settings",
+  "description": "每天一張睡眠畫面：每日得力一分鐘（當月聖經植物、當天經文、影片 QR code）。A daily sleep screen, refreshed every time the reader sleeps.",
+  "author": "notoriouslab",
+  "version": "0.1.0",
+  "allowedHosts": ["notoriouslab.github.io"],
+  "files": ["manifest.json", "device.json", "config.json", "plugin.js", "README.md"]
+}

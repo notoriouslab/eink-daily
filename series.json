@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "sizes": ["480x800", "528x792", "540x960", "552x768"],
+ "series": [
+  {
+   "id": "daily-strength",
+   "title": "每日得力一分鐘",
+   "langs": [{"id": "zh", "title": "中文"}]
+  }
+ ]
+}
