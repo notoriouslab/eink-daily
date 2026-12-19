@@ -11,29 +11,51 @@ CrossPoint.registerPlugin(async (container, api) => {
     sizes: ['480x800', '528x792', '540x960', '552x768'],
     series: [{ id: 'daily-strength', title: '每日得力一分鐘', langs: [{ id: 'zh', title: '中文' }] }],
   };
+  // 介面語言跟著瀏覽器：中文顯示中文，其他一律英文（plugin API 沒有提供閱讀器的介面語言）
+  const ZH = /^zh\b/i.test(navigator.language || '');
+  const T = ZH ? {
+    loading: '讀取設定中…', series: '系列', lang: '語言', size: '螢幕尺寸', dest: '存放位置',
+    destOnly: '只顯示每日圖（/sleep.bmp）', destRotate: '加入輪播（/sleep/eink-daily.bmp）',
+    save: '儲存', reset: '恢復預設', preview: '今天的睡眠畫面',
+    help: '每次闔上閱讀器時下載當天的圖。請把睡眠畫面設成 Custom（或 Cover + Custom）：Settings &gt; Display &gt; Sleep Screen。',
+    confirmDelete: 'SD 卡根目錄的 sleep.bmp 會蓋過輪播。要刪除它嗎？',
+    saved: '已儲存。下次闔上閱讀器時生效。', resetDone: '已恢復預設。', error: '錯誤：',
+    detected: (s) => '偵測到螢幕是 ' + s + '，與目前設定不同，已幫你選好，按「儲存」套用。',
+    configured: '已設定。可在下方修改後按「儲存」。',
+    created: (s) => '已建立預設設定（螢幕 ' + s + '）。', notConfigured: '尚未設定：',
+  } : {
+    loading: 'Loading settings…', series: 'Series', lang: 'Language', size: 'Screen size', dest: 'Save to',
+    destOnly: 'Daily picture only (/sleep.bmp)', destRotate: 'Add to rotation (/sleep/eink-daily.bmp)',
+    save: 'Save', reset: 'Reset to defaults', preview: "Today's sleep screen",
+    help: "Downloads today's picture each time the reader goes to sleep. Set the sleep screen to Custom (or Cover + Custom): Settings &gt; Display &gt; Sleep Screen.",
+    confirmDelete: 'sleep.bmp in the root of the SD card overrides the rotation. Delete it?',
+    saved: 'Saved. Takes effect the next time the reader sleeps.', resetDone: 'Reset to defaults.', error: 'Error: ',
+    detected: (s) => 'Detected a ' + s + ' screen, different from the saved setting. It is selected below; press Save to apply.',
+    configured: 'Configured. Change below and press Save.',
+    created: (s) => 'Created the default settings (screen ' + s + ').', notConfigured: 'Not configured yet: ',
+  };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   container.innerHTML =
     '<h2>' + esc(api.title) + '</h2>' +
-    '<p id="ed-status">讀取設定中…</p>' +
-    '<div class="setting-row"><span class="setting-name">系列</span>' +
+    '<p id="ed-status">' + T.loading + '</p>' +
+    '<div class="setting-row"><span class="setting-name">' + T.series + '</span>' +
     '<span class="setting-control"><select id="ed-series"></select></span></div>' +
-    '<div class="setting-row"><span class="setting-name">語言</span>' +
+    '<div class="setting-row"><span class="setting-name">' + T.lang + '</span>' +
     '<span class="setting-control"><select id="ed-lang"></select></span></div>' +
-    '<div class="setting-row"><span class="setting-name">螢幕尺寸</span>' +
+    '<div class="setting-row"><span class="setting-name">' + T.size + '</span>' +
     '<span class="setting-control"><select id="ed-size"></select></span></div>' +
-    '<div class="setting-row"><span class="setting-name">存放位置</span>' +
+    '<div class="setting-row"><span class="setting-name">' + T.dest + '</span>' +
     '<span class="setting-control"><select id="ed-dest">' +
-    '<option value="' + DEST_ONLY + '">只顯示每日圖（/sleep.bmp）</option>' +
-    '<option value="' + DEST_ROTATE + '">加入輪播（/sleep/eink-daily.bmp）</option>' +
+    '<option value="' + DEST_ONLY + '">' + T.destOnly + '</option>' +
+    '<option value="' + DEST_ROTATE + '">' + T.destRotate + '</option>' +
     '</select></span></div>' +
     '<div class="setting-row">' +
-    '<button type="button" class="btn-small btn-add" id="ed-save">儲存</button> ' +
-    '<button type="button" class="btn-small" id="ed-reset">恢復預設</button>' +
+    '<button type="button" class="btn-small btn-add" id="ed-save">' + T.save + '</button> ' +
+    '<button type="button" class="btn-small" id="ed-reset">' + T.reset + '</button>' +
     '</div>' +
-    '<p><img id="ed-preview" alt="今天的睡眠畫面" width="160" style="border:1px solid #ccc;display:none"></p>' +
-    '<p style="color:#666">每次闔上閱讀器時下載當天的圖。請把睡眠畫面設成 Custom（或 Cover + Custom）：' +
-    'Settings &gt; Display &gt; Sleep Screen。</p>';
+    '<p><img id="ed-preview" alt="' + T.preview + '" width="160" style="border:1px solid #ccc;display:none"></p>' +
+    '<p style="color:#666">' + T.help + '</p>';
 
   const $ = (id) => document.getElementById(id);
   const status = (t) => { $('ed-status').textContent = t; };
@@ -121,7 +143,7 @@ CrossPoint.registerPlugin(async (container, api) => {
       if (!(await exists('/', 'sleep', true))) await post('/mkdir', { name: 'sleep', path: '/' });
       // 根目錄的 sleep.bmp 存在時會蓋過輪播
       if (await exists('/', 'sleep.bmp')) {
-        if (confirm('SD 卡根目錄的 sleep.bmp 會蓋過輪播。要刪除它嗎？')) await post('/delete', { path: '/sleep.bmp' });
+        if (confirm(T.confirmDelete)) await post('/delete', { path: '/sleep.bmp' });
       }
     } else if (await exists('/sleep', 'eink-daily.bmp')) {
       await post('/delete', { path: DEST_ROTATE }); // 改回只顯示每日圖時，輪播裡的舊圖一併移除
@@ -131,10 +153,10 @@ CrossPoint.registerPlugin(async (container, api) => {
   }
 
   $('ed-save').onclick = async () => {
-    try { await save(current()); status('已儲存。下次闔上閱讀器時生效。'); } catch (e) { status('錯誤：' + e.message); }
+    try { await save(current()); status(T.saved); } catch (e) { status(T.error + e.message); }
   };
   $('ed-reset').onclick = async () => {
-    try { await save({ ...DEFAULTS, size: detected || DEFAULTS.size }); status('已恢復預設。'); } catch (e) { status('錯誤：' + e.message); }
+    try { await save({ ...DEFAULTS, size: detected || DEFAULTS.size }); status(T.resetDone); } catch (e) { status(T.error + e.message); }
   };
 
   let cfg = null;
@@ -149,12 +171,12 @@ CrossPoint.registerPlugin(async (container, api) => {
     cfg = { ...DEFAULTS, ...cfg };
     fill(cfg);
     status(detected && detected !== cfg.size
-      ? '偵測到螢幕是 ' + detected.replace('x', '×') + '，與目前設定不同，已幫你選好，按「儲存」套用。'
-      : '已設定。可在下方修改後按「儲存」。');
+      ? T.detected(detected.replace('x', '×'))
+      : T.configured);
     if (detected && detected !== cfg.size) $('ed-size').value = detected;
   } else {
     cfg = { ...DEFAULTS, size: detected || DEFAULTS.size };
     fill(cfg);
-    try { await writeConfig(cfg); status('已建立預設設定（螢幕 ' + cfg.size.replace('x', '×') + '）。'); } catch (e) { status('尚未設定：' + e.message); }
+    try { await writeConfig(cfg); status(T.created(cfg.size.replace('x', '×'))); } catch (e) { status(T.notConfigured + e.message); }
   }
 });
