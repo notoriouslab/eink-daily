@@ -12,7 +12,7 @@
 |---|---|---|
 | 每日得力一分鐘 | 中文 | 當月聖經植物、當天經文（直排）、掃 QR code 看當天的影片 |
 
-每天台灣時間 06:10 更新（影片 06:00 公開之後）。預覽：<https://notoriouslab.github.io/eink-daily/>
+每天台灣時間 06:00 更新，和影片公開同時。預覽：<https://notoriouslab.github.io/eink-daily/>
 
 ### 安裝
 
@@ -46,7 +46,7 @@ A daily sleep screen for small e-ink readers. Each time the reader goes to sleep
 |---|---|---|
 | 每日得力一分鐘 (Daily Strength in One Minute) | Chinese | The month's Bible plant, the day's verse set vertically, and a QR code to the day's video |
 
-Updated daily at 06:10 Taiwan time (after the video goes public at 06:00). Preview: <https://notoriouslab.github.io/eink-daily/>
+Updated daily at 06:00 Taiwan time, when the video goes public. Preview: <https://notoriouslab.github.io/eink-daily/>
 
 ### Install
 

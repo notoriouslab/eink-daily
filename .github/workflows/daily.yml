@@ -2,7 +2,8 @@ name: daily
 
 on:
   schedule:
-    # 台灣 06:10（影片 06:00 公開之後），07:10、09:10 為備援；產圖可重跑
+    # 主觸發：外部主機 cron 於台灣 06:00 呼叫 workflow_dispatch（GitHub schedule 實測常晚約 3 小時）。
+    # 以下 schedule（台灣 06:10、07:10、09:10）只當備援；產圖可重跑，多跑無害。
     - cron: "10 22 * * *"
     - cron: "10 23 * * *"
     - cron: "10 1 * * *"
