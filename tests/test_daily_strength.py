@@ -34,7 +34,7 @@ def test_wrap_columns_hangs_punctuation():
 
 
 def test_days_json_shape():
-    assert len(DAYS) >= 273
+    assert len(DAYS) >= 365
     for key, d in DAYS.items():
         assert len(key) == 4 and key.isdigit()
         assert d["date"].endswith("日") and d["ref"] and d["verse"]
