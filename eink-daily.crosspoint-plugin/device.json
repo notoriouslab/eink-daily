@@ -3,7 +3,7 @@
   "config": {
     "file": "config.json"
   },
-  "description": "Downloads today's sleep screen every time the reader goes to sleep. Settings: reader WebUI > Settings > Eink Daily.",
+  "description": "Downloads today's Chinese Bible verse picture each time the reader goes to sleep. Settings: reader web page > Settings > Eink Daily.",
   "author": "notoriouslab",
   "version": "0.1.0",
   "events": {
